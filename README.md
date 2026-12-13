@@ -3,6 +3,8 @@
 我在 Kaggle / DrivenData 上跑过的一些竞赛代码。
 **不是教程，是我实际提交过的版本。**
 
+完整赛事清单与证据边界见 [COMPETITIONS.md](COMPETITIONS.md) —— 哪些有本地代码可复算、哪些只有平台结果，分开写清楚。
+
 ---
 
 ## 🦵 RSNA Knee Abnormality Detection（2026-10）
