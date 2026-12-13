@@ -72,4 +72,4 @@
 
 ---
 
-**Andrew Oscar** · 南方科技大学
+**Zile WANG · 王子乐**（自取英文名 Andrew Oscar） · 南方科技大学
