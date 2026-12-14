@@ -38,6 +38,7 @@ S6E10 满意度（`s6e10/`）与 AI Studio 基线/有监督两版（`ai-studio/`
 - **Richter**（地震预测）—— 特征工程为主
 - **Flu Shot**（疫苗接种预测）—— 分类
 - **Pump**（水泵状态）—— 多分类 + 地理特征
+- 另有 `conservision_*`（图像分类 blend）、`docs297_*` / `docs_v*`（论文摘要抽取 + LLM 改写）两组脚本，赛事名待补（见 COMPETITIONS.md）；`submit_upload.py` 是提交上传 helper（路径用 `SAFARI_JS_TAB` 环境变量指向本地脚本）。knee/ 与 docs 的 LLM 标注/改写脚本调用本地 helper，路径可用 `FREE_LLM_SH` 环境变量覆盖（默认 `~/.dsh/tools/free-llm.sh`）。
 
 > 练习赛的价值在于**练手速**：同样的 pipeline 在多个数据集上跑一遍，
 > 能快速发现自己的特征工程盲区。
