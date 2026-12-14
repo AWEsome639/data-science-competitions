@@ -9,13 +9,15 @@
 import base64
 import io
 import json
+import os
 import subprocess
 import sys
 import time
 import zipfile
 from pathlib import Path
 
-SJ = "/Users/a0000/Desktop/学业规划/AI Studio 参赛/safari_js_tab.sh"
+# Local helper that runs JS in a Safari tab; point SAFARI_JS_TAB at your copy.
+SJ = os.environ.get("SAFARI_JS_TAB", "")
 CHUNK = 90_000
 
 
@@ -26,6 +28,12 @@ def js(tab: str, expr: str) -> str:
 
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) < 2:
+        print(__doc__.strip().splitlines()[0], file=sys.stderr)
+        return 2
+    if not SJ or not Path(SJ).is_file():
+        print("SAFARI_JS_TAB must point at your safari_js_tab.sh helper", file=sys.stderr)
+        return 2
     do_zip = "--zip" in sys.argv
     tab, path = args[0], Path(args[1])
     note = args[2] if len(args) > 2 else "拾海 baseline"
