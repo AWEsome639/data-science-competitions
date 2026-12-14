@@ -2,6 +2,7 @@
 # knee/ scripts are stdlib-only (they shell out to a local LLM helper).
 # drivendata/, name-that-llm/, s6e10/:
 numpy
+Pillow  # drivendata/conservision_clip_l.py
 pandas
 scipy
 scikit-learn

@@ -18,7 +18,7 @@ SYS = ("You are a radiologist. Read a knee MRI report (any language) and output 
 def ask(report):
     for i in range(3):
         try:
-            r = subprocess.run(["bash", str(Path.home()/".dsh/tools/free-llm.sh"), ["sf","th","zp"][min(i,2)],
+            r = subprocess.run(["bash", os.environ.get("FREE_LLM_SH", str(Path.home()/".dsh/tools/free-llm.sh")), ["sf","th","zp"][min(i,2)],
                                 SYS + "\n\nNow:\nREPORT:\n" + report[:3000] + "\nJSON:"],
                                capture_output=True, text=True, timeout=180)
             t = (r.stdout or "").strip(); s, e = t.find("{"), t.rfind("}")

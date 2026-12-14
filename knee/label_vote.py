@@ -36,7 +36,7 @@ def ask(route, report):
     q = SYS + "\n\nNow output the JSON object for this report:\n" + report[:1400]
     for _ in range(3):
         try:
-            p = subprocess.run(["bash", str(Path.home()/".dsh/tools/free-llm.sh"), route, q],
+            p = subprocess.run(["bash", os.environ.get("FREE_LLM_SH", str(Path.home()/".dsh/tools/free-llm.sh")), route, q],
                                capture_output=True, text=True, timeout=180)
             t = (p.stdout or "").strip()
             s, e = t.find("{"), t.rfind("}")

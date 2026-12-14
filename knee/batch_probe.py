@@ -20,7 +20,7 @@ def ask(g):
     body="\n\n".join(f"REPORT {j+1}:\n{r['Report'][:900]}" for j,r in enumerate(g))
     for i in range(3):
         try:
-            r=subprocess.run(["bash",str(Path.home()/".dsh/tools/free-llm.sh"),["sf","th","zp"][min(i,2)],
+            r=subprocess.run(["bash",os.environ.get("FREE_LLM_SH", str(Path.home()/".dsh/tools/free-llm.sh")),["sf","th","zp"][min(i,2)],
                               SYS+"\n\nNow, output a JSON array of "+str(len(g))+" objects:\n"+body],
                              capture_output=True,text=True,timeout=240)
             t=(r.stdout or "").strip(); s,e=t.find("["),t.rfind("]")
