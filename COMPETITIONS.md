@@ -25,7 +25,7 @@
 | 目录 | 赛事 | 结果 / 备注 |
 |---|---|---|
 | `knee/` | RSNA Knee Abnormality Detection | 官方榜 `0.958` · 366 / 6,132（top 6%）；标签消噪 + 多模型 blend |
-| `drivendata/` | DengAI / Richter / Flu Shot / Pump | 练习赛，练 pipeline 手速，不追求名次 |
+| `drivendata/` | DengAI / Richter / Flu Shot / Pump 练习赛，另有 `conservision_*`、`docs297_*`、`docs_v*` 三组脚本（赛事名待补） | 练习赛，练 pipeline 手速，不追求名次 |
 | `ai-studio/` | AI Studio（2026-10） | 基线 + 有监督两版，看数据分布差异 |
 | `name-that-llm/` | Kaggle Name That LLM | 首笔 `0.300`，微调版 `0.177`；150 条提示词是硬瓶颈 |
 | `s6e10/` | Kaggle S6E10 满意度 | 最好 `0.95792`；伪标签让 OOF 虚高 |
