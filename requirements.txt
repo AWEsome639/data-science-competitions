@@ -1,0 +1,16 @@
+# No single environment runs everything here; grouped by directory.
+# knee/ scripts are stdlib-only (they shell out to a local LLM helper).
+# drivendata/, name-that-llm/, s6e10/:
+numpy
+pandas
+scipy
+scikit-learn
+# s6e10/ additionally:
+lightgbm
+xgboost
+catboost
+# name-that-llm/kernel-ft and kernel-infer additionally:
+torch
+transformers
+# ai-studio/ runs on PaddlePaddle (AI Studio platform):
+# paddlepaddle
