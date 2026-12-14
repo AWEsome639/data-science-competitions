@@ -13,7 +13,7 @@ SYS = ("You are a radiologist. Given a knee MRI report (any language), decide fo
 def ask(report):
     for i in range(3):
         try:
-            r = subprocess.run(["bash", str(Path.home()/".dsh/tools/free-llm.sh"),
+            r = subprocess.run(["bash", os.environ.get("FREE_LLM_SH", str(Path.home()/".dsh/tools/free-llm.sh")),
                                 ["sf","th","zp"][min(i,2)], SYS + "\n\nREPORT:\n" + report[:3000]],
                                capture_output=True, text=True, timeout=180)
             t = (r.stdout or "").strip()

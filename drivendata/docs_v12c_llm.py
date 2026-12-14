@@ -6,7 +6,7 @@
         v12b LLM 改写 ＋ 抽取原文拼接（ROUGE-2 看二元组重叠，拼接能保住字面重叠）
 免费通道：`bash ~/.dsh/tools/free-llm.sh sf "<提示>"`（子进程调用 ⇒ 不碰密钥）
 """
-import sys, subprocess, json, time
+import sys, os, subprocess, json, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd
@@ -37,7 +37,7 @@ if _os.environ.get("ROUGE_PROMPT"):
     OUT = ROOT/"out"/"docs_v12c"; OUT.mkdir(parents=True, exist_ok=True)
 def ask(excerpt):
     try:
-        r = subprocess.run(["bash", str(Path.home()/".dsh/tools/free-llm.sh"), "sf", PROMPT + excerpt],
+        r = subprocess.run(["bash", os.environ.get("FREE_LLM_SH", str(Path.home()/".dsh/tools/free-llm.sh")), "sf", PROMPT + excerpt],
                            capture_output=True, text=True, timeout=180)
         t = (r.stdout or "").strip()
         return t if len(t) > 40 and "❌" not in t[:3] else ""

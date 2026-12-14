@@ -32,7 +32,7 @@ P2 = ("Summarize the following research paper excerpts as a single dense paragra
       "paper's own phrasing and all specific numbers and method names. Output only the abstract.\n\nEXCERPTS:\n")
 def ask(p):
     try:
-        r = subprocess.run(["bash", str(Path.home()/".dsh/tools/free-llm.sh"), "sf", p], capture_output=True, text=True, timeout=180)
+        r = subprocess.run(["bash", os.environ.get("FREE_LLM_SH", str(Path.home()/".dsh/tools/free-llm.sh")), "sf", p], capture_output=True, text=True, timeout=180)
         t = (r.stdout or "").strip()
         return t if len(t) > 60 and not t.startswith("❌") else ""
     except Exception:
