@@ -4,6 +4,10 @@
   <img src="https://aka.doubaocdn.com/s/mwTO903sML" width="100%" alt="三级悬浮台阶，最高一级泛薄荷绿光">
 </p>
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/wDy05oN9De" width="100%" alt="多层细线柱阵，两根柱顶泛薄荷绿光">
+</p>
+
 我在 Kaggle / DrivenData / 百度 AI Studio 上跑过的一些竞赛代码——
 从 RSNA 膝关节 MRI 异常检测（`knee/`），到 Name That LLM（`name-that-llm/`）、
 S6E10 满意度（`s6e10/`）与 AI Studio 基线/有监督两版（`ai-studio/`）。
